@@ -1,26 +1,122 @@
 @import "tailwindcss";
+@import "tw-animate-css";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@custom-variant dark (&:is(.dark *));
 
+/* ── Wedding colour palette ── */
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  /* Tailwind v4 tokens — use as bg-ivory, text-gold, etc. */
+  --color-ivory:       #FAF8F4;
+  --color-surface:     #FDFCFA;
+  --color-gold:        #B8943F;
+  --color-gold-pale:   #E8DFC8;
+  --color-gold-light:  #F2ECD8;
+  --color-charcoal:    #1C1917;
+  --color-warm-grey:   #78716C;
+  --color-warm-grey-2: #A8A29E;
+
+  /* Typography */
+  --font-sans:     var(--font-inter);
+  --font-heading:  var(--font-cormorant);
+  --font-script:   var(--font-great-vibes);
+  --font-arabic:   var(--font-amiri);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* ── Base ── */
+:root {
+  --background: #FAF8F4;
+  --foreground: #1C1917;
+}
+
+@layer base {
+  *, *::before, *::after {
+    @apply border-gold-pale/40;
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: #FAF8F4;
+    color: #1C1917;
+    font-family: var(--font-inter), system-ui, sans-serif;
+    min-height: 100dvh;
+  }
+
+  /* Arabic font override when RTL */
+  [dir="rtl"] body {
+    font-family: var(--font-amiri), 'Times New Roman', serif;
+  }
+
+  [dir="rtl"] .font-heading {
+    font-family: var(--font-amiri), serif;
+  }
+
+  /* Thin gold scrollbar */
+  ::-webkit-scrollbar {
+    width: 4px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #FAF8F4;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #E8DFC8;
+    border-radius: 2px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #B8943F;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* ── Utility classes ── */
+@layer utilities {
+  .font-heading {
+    font-family: var(--font-cormorant), 'Georgia', serif;
+  }
+
+  .font-script {
+    font-family: var(--font-great-vibes), cursive;
+  }
+
+  .font-arabic {
+    font-family: var(--font-amiri), serif;
+  }
+
+  /* Elegant gold divider */
+  .divider-gold {
+    height: 1px;
+    background: linear-gradient(to right, transparent, #B8943F, transparent);
+  }
+
+  /* Hero gradient fallback */
+  .hero-gradient {
+    background: linear-gradient(155deg, #2C1A0E 0%, #1C1917 45%, #3D2B1A 100%);
+  }
+
+  /* Cinematic dark overlay — stronger at bottom to keep text legible over any photo */
+  .overlay-cinematic {
+    background: linear-gradient(
+      to bottom,
+      rgba(0, 0, 0, 0.20) 0%,
+      rgba(0, 0, 0, 0.42) 50%,
+      rgba(0, 0, 0, 0.72) 100%
+    );
+  }
+
+  /* Section spacing */
+  .section-pad {
+    @apply py-20 md:py-32;
+  }
+
+  /* Gold text shimmer */
+  .text-gold-shimmer {
+    background: linear-gradient(135deg, #B8943F 0%, #D4B04A 40%, #B8943F 60%, #9A7A32 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
 }
